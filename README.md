@@ -1,10 +1,6 @@
 # ⚡ TaxPulse Pro — Freelancer Multi-Client Billing & Tax Portal
 
-> **Subject:** Back End Engineering (`24CAI0303`) — Chitkara University  
-> **Course Batch:** 5th Semester | B.E. Computer Science & Engineering (AI & ML)  
-> **Assessment Focus:** Continuous Assessment 2 (Lectures 25–48) + Pilot Cloud Deployment  
-
-[![Node.js](https://img.shields.io/badge/Node.js-v20+-green.svg)](https://nodejs.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-v18+-green.svg)](https://nodejs.org/)
 [![Express.js](https://img.shields.io/badge/Express.js-4.21-lightgrey.svg)](https://expressjs.com/)
 [![MongoDB Atlas](https://img.shields.io/badge/MongoDB-Atlas_Cloud-brightgreen.svg)](https://www.mongodb.com/atlas)
 [![Socket.IO](https://img.shields.io/badge/Real--Time-Socket.IO-black.svg)](https://socket.io/)
@@ -12,74 +8,72 @@
 
 ---
 
-## 📌 1. Project Overview
+## 📌 Project Overview
 
-**TaxPulse Pro** is an end-to-end Freelancer Financial Operating System designed specifically for independent software consultants, engineers, and digital agencies managing international and domestic clients.
-
-It bridges real-world client invoicing with the Indian Income Tax framework (Section 44ADA Presumptive Taxation & New Tax Regime) and incorporates intelligent NLP automation to simplify tax deductions.
+**TaxPulse Pro** is an end-to-end billing, invoicing, and tax management web application built for freelancers, software consultants, and digital creators. It simplifies international and domestic client billing, auto-generates dynamic on-screen UPI QR codes, tracks deductible business expenses, and optimizes taxes under the Section 44ADA presumptive taxation scheme.
 
 ---
 
-## 🚀 2. Key Features
+## 🚀 Key Features
 
 ### 🏢 Multi-Client & Global Invoicing
-- **Multi-Currency Billing:** Auto-converts USD, EUR, GBP, AED, CAD, and SGD into INR using dynamic exchange rates.
-- **Automated GST & Export Logic:** Distinguishes domestic Indian billing (18% GST) from 0% Zero-Rated export of services.
-- **Dynamic UPI Payment QR Codes:** Invoices generate an on-the-fly UPI QR code enabling domestic clients to scan and pay via GPay / PhonePe / Paytm directly from their screen.
-- **Client Portal & Shareable Links:** Public shareable invoice links allowing clients to view and verify invoices online without account credentials.
-- **High-Resolution Studio PDF Invoicing:** Professional print-ready invoices complete with business letterheads, company logos, bank wire details (IFSC, SWIFT), and itemized tables.
+- **Multi-Currency Support:** Auto-converts USD, EUR, GBP, AED, CAD, and SGD to INR using real-time exchange rates.
+- **Dynamic UPI Payment QR Codes:** Automatically generates scan-and-pay UPI QR codes directly on invoices for instant settlement via GPay, PhonePe, and Paytm.
+- **Export & Domestic GST Logic:** Distinguishes domestic billing (18% GST) from 0% zero-rated export of services.
+- **Studio Print & PDF Invoices:** Clean, print-ready invoices complete with business details, banking info (IFSC / SWIFT), and itemized service tables.
 
 ### 🏛️ Tax Optimization & Section 44ADA Engine
-- **Progressive Slab Engine:** Live calculation according to FY 2026–27 New Tax Regime brackets.
-- **Section 87A Full Tax Rebate:** Auto-detects eligibility when taxable income is $\le$ ₹12 Lakhs.
-- **Section 44ADA Presumptive Taxation Simulator:** Computes tax liability declaring 50% of gross professional receipts as taxable income vs the normal regime, highlighting estimated tax savings in real-time.
-- **One-Click Financial Export:** Instant CSV export of all invoices and expenses for Chartered Accountants (CA) and tax audits.
+- **New Tax Regime Slab Engine:** Calculates tax liabilities dynamically according to the latest tax brackets.
+- **Section 44ADA Presumptive Calculator:** Calculates tax declaring 50% of gross professional receipts as taxable income vs. the normal tax regime.
+- **Section 87A Full Tax Rebate:** Automatically applies rebates when eligible taxable income falls within rebate limits.
+- **One-Click CA Export:** Export client invoices and expense records to CSV for accounting and audit reviews.
 
-### 🧾 Business Expense Tracker with Multer File Attachments
-- **Multer File Storage:** Attach physical bills, receipts, and invoices (JPEG, PNG, PDF) directly to expenses.
-- **In-App Receipt Viewer Modal:** Interactive document viewer for instant audit verification.
-- **Deductible Categorization:** Breakdown by Software, Hardware Equipment, Rent, Travel, Marketing, and Professional Fees.
+### 🧾 Business Expense Tracker & Receipts
+- **Receipt Attachments:** Upload physical receipts, invoices, and bills (JPEG, PNG, PDF) using Multer storage.
+- **In-App Receipt Viewer:** Interactive modal for viewing attached receipts directly inside the app.
+- **Deductible Categories:** Categorize expenses by Software & Subscriptions, Hardware Equipment, Rent, Travel, Marketing, and Professional Fees.
 
-### 🤖 CSE-AIML Smart Features
-- **Smart AI Expense Categorizer:** NLP heuristic model classifying expense descriptions (e.g. *"AWS EC2 hosting"* $\rightarrow$ *Software & Subscriptions*, *"Uber to client meeting"* $\rightarrow$ *Travel*) with confidence scoring.
-- **Client Payment Reliability & Risk Predictor:** Evaluates client payment terms, overdue rates, and settlement history to compute a reliability score (0–100) and risk recommendation.
+### 📈 Financial Analytics & Visualizations
+- **Executive KPI Bar:** Real-time visibility into Realization Rate, Average Invoice Size, and Net Profit Margins.
+- **5 Dynamic Charts:** Monthly Cashflow, Currency Share, Invoice Settlement Status, Client Revenue, and Expense Category Breakdown.
+- **Timeframe Filters:** Switch between 3 Months, 6 Months, 12 Months, or All-Time records.
+- **AI-Powered Insights:** Client concentration risk analysis and Section 44ADA ₹75 Lakh turnover ceiling tracker.
 
-### 📡 Real-time WebSockets with Socket.IO
-- Instant live updates across browser tabs and devices when invoices are created, settled, or deleted.
-
----
-
-## 🛠️ 3. Tech Stack & Architecture
-
-- **Backend:** Node.js, Express.js (ES Modules, RESTful Architecture, MVC Pattern)
-- **Database:** MongoDB Atlas (Cloud Database Cluster with Mongoose ODM)
-- **Authentication:** JSON Web Tokens (JWT) & Salted Password Hashing (`bcryptjs`)
-- **File Handling:** Multer Storage Engine
-- **Real-Time:** WebSockets via Socket.IO
-- **Frontend:** Modern Semantic HTML5, CSS3 (Glassmorphism & SaaS Design), Vanilla ES6+ JavaScript, Chart.js
-- **API Testing:** Postman Test Suite (`TaxPulse_Pro_Postman_Collection.json`)
+### 📡 Real-time Updates with Socket.IO
+- Instant synchronization across tabs and devices whenever an invoice is created, updated, or marked paid.
 
 ---
 
-## 💻 4. How to Run on Any Laptop (Team Guide)
+## 🛠️ Tech Stack
+
+- **Backend:** Node.js, Express.js (RESTful MVC Architecture, ES Modules)
+- **Database:** MongoDB Atlas (Mongoose ODM)
+- **Authentication:** JSON Web Tokens (JWT) & bcryptjs password hashing
+- **File Uploads:** Multer
+- **Real-Time:** Socket.IO WebSockets
+- **Frontend:** Semantic HTML5, CSS3 (Glassmorphic Dark SaaS UI), Vanilla ES6+ JavaScript, Chart.js
+
+---
+
+## 💻 How to Run Locally
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (Version 18 or higher)
-- Internet connection (to connect to MongoDB Atlas)
+- A MongoDB database (MongoDB Atlas cloud connection string or local MongoDB instance)
 
-### Step 1: Clone or Extract the Project
-Open terminal / command prompt inside the project folder:
+### 1. Clone the repository
 ```bash
-cd Freelancer_MultiClient_Billing-main
+git clone https://github.com/Yash3074/Freelancer_MultiClient_Billing.git
+cd Freelancer_MultiClient_Billing
 ```
 
-### Step 2: Install Dependencies
+### 2. Install dependencies
 ```bash
 npm install
 ```
 
-### Step 3: Configure Environment (`.env`)
-Create a `.env` file in the root folder (or copy `.env.example`):
+### 3. Setup environment variables
+Create a `.env` file in the project root directory (you can copy `.env.example`):
 ```env
 PORT=5000
 NODE_ENV=development
@@ -87,47 +81,43 @@ MONGO_URI=your_mongodb_connection_string_here
 JWT_SECRET=your_jwt_secret_key_here
 CLIENT_URL=http://localhost:5000
 ```
-*(The MongoDB Atlas cluster has IP `0.0.0.0/0` whitelisted, so it connects immediately on all 3 members' laptops).*
 
-### Step 4: Launch the Server
+### 4. Start the server
 ```bash
 npm start
 ```
-*Or for development auto-reload:*
+For development with auto-reload:
 ```bash
 npm run dev
 ```
 
-### Step 5: Open in Browser
-Open your browser and navigate to:
+### 5. Open in browser
+Navigate to:
 ```
 http://localhost:5000
 ```
 ---
 
-## 🧪 5. API Endpoints Reference
+## 🧪 API Endpoints Reference
 
 | Method | Endpoint | Description | Access |
 | :--- | :--- | :--- | :--- |
-| `POST` | `/api/v1/auth/register` | Register new freelancer account | Public |
-| `POST` | `/api/v1/auth/login` | Authenticate user & retrieve JWT | Public |
-| `GET` | `/api/v1/auth/me` | Fetch authenticated profile | Private |
-| `PUT` | `/api/v1/auth/profile` | Update profile, bank details & UPI ID | Private |
-| `POST` | `/api/v1/auth/logo` | Upload business logo (Multer) | Private |
-| `GET` | `/api/v1/clients` | Retrieve all clients for user | Private |
-| `POST` | `/api/v1/clients` | Create client record | Private |
-| `PUT` | `/api/v1/clients/:id` | Update client | Private |
-| `DELETE`| `/api/v1/clients/:id` | Remove client | Private |
-| `GET` | `/api/v1/invoices` | List invoices (with filters) | Private |
-| `POST` | `/api/v1/invoices` | Generate invoice with tax calculations | Private |
+| `POST` | `/api/v1/auth/register` | Register new account | Public |
+| `POST` | `/api/v1/auth/login` | Authenticate user & get JWT token | Public |
+| `GET` | `/api/v1/auth/me` | Get current user profile | Private |
+| `PUT` | `/api/v1/auth/profile` | Update profile, banking & UPI info | Private |
+| `POST` | `/api/v1/auth/logo` | Upload business logo | Private |
+| `GET` | `/api/v1/clients` | Get all clients | Private |
+| `POST` | `/api/v1/clients` | Create new client | Private |
+| `PUT` | `/api/v1/clients/:id` | Update client details | Private |
+| `DELETE`| `/api/v1/clients/:id` | Delete client | Private |
+| `GET` | `/api/v1/invoices` | Get all invoices (with filters) | Private |
+| `POST` | `/api/v1/invoices` | Create invoice with tax calculation | Private |
 | `PATCH`| `/api/v1/invoices/:id/payment`| Update invoice payment status | Private |
-| `GET` | `/api/v1/invoices/public/:token` | Public view of invoice for clients | Public |
-| `GET` | `/api/v1/expenses` | Retrieve logged expenses | Private |
-| `POST` | `/api/v1/expenses` | Log expense with receipt upload (Multer) | Private |
+| `GET` | `/api/v1/invoices/public/:token` | Public invoice verification link | Public |
+| `GET` | `/api/v1/expenses` | Get all expenses | Private |
+| `POST` | `/api/v1/expenses` | Create expense with receipt upload | Private |
 | `DELETE`| `/api/v1/expenses/:id` | Delete expense and receipt file | Private |
-| `GET` | `/api/v1/tax/dashboard` | Dashboard financials & 44ADA simulation | Private |
-| `POST` | `/api/v1/ai/categorize-expense`| Smart AI NLP expense categorizer | Private |
+| `GET` | `/api/v1/tax/dashboard` | Tax dashboard calculations & 44ADA | Private |
+| `POST` | `/api/v1/ai/categorize-expense`| AI expense categorization | Private |
 | `GET` | `/api/v1/ai/client-risk/:clientId`| AI client payment health predictor | Private |
-
----
-

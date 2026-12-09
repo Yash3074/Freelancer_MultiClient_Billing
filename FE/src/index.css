@@ -1,0 +1,19 @@
+@import "tailwindcss";
+@import "./styles/theme.css";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+  }
+}
+
+/* React-specific small overrides */
+.auth-wrapper.modal-open {
+  display: flex;
+}
