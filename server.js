@@ -1,3 +1,4 @@
+import fs from 'fs';
 import path from 'path';
 import http from 'http';
 import express from 'express';
@@ -40,8 +41,14 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Ensure uploads directory exists (important for Render / fresh deployments)
+const uploadsDir = path.join(process.cwd(), 'uploads');
+if (!fs.existsSync(uploadsDir)) {
+  fs.mkdirSync(uploadsDir, { recursive: true });
+}
+
 // Serve static uploaded files (receipts & company logos)
-app.use('/uploads', express.static(path.join(process.cwd(), 'uploads')));
+app.use('/uploads', express.static(uploadsDir));
 
 // Mount API Routes
 app.use('/api/v1/auth', authRoutes);
@@ -61,13 +68,29 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Serve frontend static files
-app.use(express.static(process.cwd()));
+// Serve React frontend build (frontend/dist or FE/dist) if available, else fallback to root
+const frontendDist = path.join(process.cwd(), 'frontend', 'dist');
+const feDist = path.join(process.cwd(), 'FE', 'dist');
+const activeDist = fs.existsSync(path.join(frontendDist, 'index.html'))
+  ? frontendDist
+  : fs.existsSync(path.join(feDist, 'index.html'))
+  ? feDist
+  : null;
 
-// SPA fallback for root / client routing
-app.get('/', (req, res) => {
-  res.sendFile(path.join(process.cwd(), 'index.html'));
-});
+if (activeDist) {
+  app.use(express.static(activeDist, { maxAge: '1d' }));
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api') || req.path.startsWith('/uploads')) {
+      return next();
+    }
+    res.sendFile(path.join(activeDist, 'index.html'));
+  });
+} else {
+  app.use(express.static(process.cwd()));
+  app.get('/', (req, res) => {
+    res.sendFile(path.join(process.cwd(), 'index.html'));
+  });
+}
 
 // Socket.IO Room Joining for Authenticated Users
 io.on('connection', (socket) => {
